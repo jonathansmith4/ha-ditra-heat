@@ -1,0 +1,11 @@
+{
+  "domain": "ditra_heat",
+  "name": "Schluter DITRA-HEAT (auto re-login)",
+  "codeowners": ["@jonathansmith4"],
+  "config_flow": true,
+  "documentation": "https://github.com/jonathansmith4/ha-ditra-heat",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "1.0.0"
+}

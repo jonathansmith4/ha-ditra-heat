@@ -1,0 +1,25 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Schluter DITRA-HEAT",
+        "description": "Sign in with the account you use in the Schluter DITRA-HEAT app.",
+        "data": {"username": "Email", "password": "Password"}
+      },
+      "reauth_confirm": {
+        "title": "Re-enter Schluter password",
+        "description": "Schluter rejected the saved password for {email}. Enter the current one.",
+        "data": {"password": "Password"}
+      }
+    },
+    "error": {
+      "invalid_auth": "Schluter rejected the email or password.",
+      "cannot_connect": "Could not reach the Schluter cloud. Try again.",
+      "unknown": "Unexpected error. Check the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This Schluter account is already set up.",
+      "reauth_successful": "Password updated."
+    }
+  }
+}
