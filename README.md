@@ -11,6 +11,8 @@ and the thermostat stays unavailable until Home Assistant restarts.
 - Set up in the UI (Settings > Devices & services). No YAML, no password in configuration.yaml.
 - Wrong or changed password raises a Repairs re-auth prompt.
 - One slow cloud reply does not blank the entity: it goes unavailable after 3 failed polls in a row.
+- A thermostat missing from one response keeps its last reading until it is missing 3 polls in a row.
+- The cloud `Online` flag is an attribute only. It does not make the entity unavailable (same as the built-in integration).
 - Extra attributes: `load_measured_watt`, `kwh_charge`, `manual_temperature`, `regulation_mode`, `online`.
 
 Setting a temperature sends a manual hold (regulation mode 3), the same as the built-in integration.

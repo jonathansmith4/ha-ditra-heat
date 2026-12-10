@@ -74,8 +74,9 @@ class DitraHeatThermostat(CoordinatorEntity[DitraHeatCoordinator], ClimateEntity
 
     @property
     def available(self) -> bool:
-        rec = self._record
-        return super().available and rec is not None and rec.get("Online", True) is not False
+        # The cloud's Online flag flickers for single polls, so it is reported as
+        # an attribute only, the same as the built-in integration.
+        return super().available and self._record is not None
 
     @property
     def native_current_temperature(self) -> float | None:

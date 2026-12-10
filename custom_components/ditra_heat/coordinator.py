@@ -33,6 +33,7 @@ class DitraHeatCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
         )
         self.api = api
         self._failures = 0
+        self._missing: dict[str, int] = {}
 
     async def _async_update_data(self) -> dict[str, dict[str, Any]]:
         try:
@@ -53,4 +54,27 @@ class DitraHeatCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
             raise UpdateFailed(f"Schluter cloud error: {err}") from err
 
         self._failures = 0
+        return self._merge_missing(data)
+
+    def _merge_missing(
+        self, data: dict[str, dict[str, Any]]
+    ) -> dict[str, dict[str, Any]]:
+        """Keep a thermostat that drops out of one response.
+
+        The cloud sometimes leaves a thermostat out of a single poll. Keep its
+        last record until it is missing MAX_CONSECUTIVE_FAILURES polls in a row.
+        """
+        for serial in data:
+            self._missing.pop(serial, None)
+        for serial, record in (self.data or {}).items():
+            if serial in data:
+                continue
+            count = self._missing.get(serial, 0) + 1
+            self._missing[serial] = count
+            if count < MAX_CONSECUTIVE_FAILURES:
+                _LOGGER.warning(
+                    "Thermostat %s missing from Schluter response (%s of %s before unavailable)",
+                    serial, count, MAX_CONSECUTIVE_FAILURES,
+                )
+                data[serial] = record
         return data
